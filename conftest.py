@@ -1,4 +1,4 @@
-"""Configuraciónavegador y capturas ante fallos."""
+"""Configuración común de Pytest: fixture del navegador y capturas ante fallos."""
 
 import logging
 from datetime import datetime

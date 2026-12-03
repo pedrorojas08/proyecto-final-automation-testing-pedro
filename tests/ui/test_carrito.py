@@ -1,44 +1,28 @@
-"""Casos de prueba del catálogo y del carrito de SauceDemo."""
+"""Casos de prueba del carrito de compras.
+
+Los productos y sus precios esperados se leen de datos/productos.json.
+"""
 
 import logging
 
-from pages.inventory_page import InventoryPage
-from pages.login_page import LoginPage
+import pytest
+
+from utils.lector_datos import leer_json, productos
 
 logger = logging.getLogger(__name__)
 
-
-def test_catalogo_inventario(driver):
-    """El inventario muestra el título, los productos y los elementos de la interfaz."""
-    LoginPage(driver).abrir().login_completo()
-    inventario = InventoryPage(driver).esperar_carga()
-
-    # Título de la página
-    assert inventario.obtener_titulo() == "Products", "Título de sección incorrecto"
-
-    # Debe haber al menos un producto visible
-    cantidad = inventario.contar_productos()
-    assert cantidad > 0, "No se encontraron productos visibles en el inventario"
-
-    # Nombre y precio del primer producto
-    nombre = inventario.obtener_nombre_primer_producto()
-    precio = inventario.obtener_precio_primer_producto()
-    assert nombre != "", "El primer producto no tiene nombre"
-    assert precio.startswith("$"), f"Precio con formato inesperado: {precio}"
-    logger.info("Productos: %d. Primero: %s (%s)", cantidad, nombre, precio)
-
-    # Elementos importantes de la interfaz
-    assert inventario.esta_menu_visible(), "Falta el botón del menú"
-    assert inventario.esta_filtro_visible(), "Falta el filtro de orden"
-    assert inventario.esta_carrito_visible(), "Falta el ícono del carrito"
+pytestmark = pytest.mark.ui
 
 
-def test_agregar_producto_al_carrito(driver):
-    """Al agregar un producto, el contador sube a 1 y el producto aparece en el carrito."""
-    LoginPage(driver).abrir().login_completo()
-    inventario = InventoryPage(driver).esperar_carga()
+@pytest.mark.smoke
+@pytest.mark.parametrize("producto", productos())
+def test_agregar_producto_al_carrito(driver, inventario, producto):
+    """Al agregar un producto, el contador sube a 1 y el producto aparece en el carrito con su precio."""
+    assert inventario.obtener_precio_producto(producto["nombre"]) == producto["precio"], (
+        f"El precio de '{producto['nombre']}' en el catálogo no es {producto['precio']}"
+    )
 
-    nombre_agregado = inventario.agregar_primer_producto()
+    inventario.agregar_producto(producto["nombre"])
 
     # Espera explícita del badge del carrito
     contador = inventario.obtener_contador_carrito()
@@ -46,8 +30,25 @@ def test_agregar_producto_al_carrito(driver):
 
     carrito = inventario.ir_al_carrito()
     assert "/cart.html" in driver.current_url, "No se navegó al carrito"
-    assert carrito.contar_productos() == 1, "El carrito debería tener un solo producto"
-    assert nombre_agregado in carrito.obtener_nombres_productos(), (
-        f"'{nombre_agregado}' no aparece en el carrito"
+    assert carrito.obtener_nombres_productos() == [producto["nombre"]], (
+        f"El carrito debería tener solo '{producto['nombre']}'"
     )
-    logger.info("Producto verificado en el carrito: %s", nombre_agregado)
+    assert carrito.obtener_precios_productos() == [producto["precio"]], "Precio incorrecto en el carrito"
+    logger.info("Producto verificado en el carrito: %s", producto["nombre"])
+
+
+def test_quitar_producto_del_carrito(inventario):
+    """Al quitar un producto del carrito, solo quedan los demás y el contador baja."""
+    nombres = [producto["nombre"] for producto in leer_json("productos.json")]
+    for nombre in nombres:
+        inventario.agregar_producto(nombre)
+    assert inventario.obtener_contador_carrito() == len(nombres), "No se agregaron todos los productos"
+
+    carrito = inventario.ir_al_carrito()
+    producto_a_quitar = nombres[0]
+    carrito.quitar_producto(producto_a_quitar)
+
+    restantes = carrito.obtener_nombres_productos()
+    assert producto_a_quitar not in restantes, f"'{producto_a_quitar}' sigue en el carrito"
+    assert restantes == nombres[1:], f"Productos restantes inesperados: {restantes}"
+    assert inventario.obtener_contador_carrito() == len(nombres) - 1, "El contador no bajó"

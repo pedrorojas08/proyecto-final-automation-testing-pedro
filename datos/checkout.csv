@@ -1,0 +1,4 @@
+caso,nombre,apellido,codigo_postal,mensaje_esperado
+sin_nombre,,Rojas,1000,Error: First Name is required
+sin_apellido,Pedro,,1000,Error: Last Name is required
+sin_codigo_postal,Pedro,Rojas,,Error: Postal Code is required
