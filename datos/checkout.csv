@@ -1,4 +1,4 @@
-caso,nombre,apellido,codigo_postal,mensaje_esperado
-sin_nombre,,Rojas,1000,Error: First Name is required
-sin_apellido,Pedro,,1000,Error: Last Name is required
-sin_codigo_postal,Pedro,Rojas,,Error: Postal Code is required
+nombre,apellido,codigo_postal,mensaje_esperado,descripcion
+,Rojas,1000,Error: First Name is required,sin_nombre
+Pedro,,1000,Error: Last Name is required,sin_apellido
+Pedro,Rojas,,Error: Postal Code is required,sin_codigo_postal
