@@ -22,6 +22,5 @@ def crear_driver():
     if config.HEADLESS:
         opciones.add_argument("--headless=new")
 
-    driver = webdriver.Chrome(options=opciones)
-    driver.implicitly_wait(config.ESPERA_IMPLICITA)
-    return driver
+    # Sin espera implícita: los Page Objects usan esperas explícitas (ver BasePage)
+    return webdriver.Chrome(options=opciones)

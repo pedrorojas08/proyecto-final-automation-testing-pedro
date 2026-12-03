@@ -1,0 +1,8 @@
+caso,usuario,clave,resultado,mensaje_esperado
+usuario_estandar,standard_user,secret_sauce,exito,
+usuario_lento,performance_glitch_user,secret_sauce,exito,
+usuario_bloqueado,locked_out_user,secret_sauce,error,"Epic sadface: Sorry, this user has been locked out."
+clave_incorrecta,standard_user,clave_incorrecta,error,Epic sadface: Username and password do not match any user in this service
+usuario_inexistente,usuario_que_no_existe,secret_sauce,error,Epic sadface: Username and password do not match any user in this service
+usuario_vacio,,secret_sauce,error,Epic sadface: Username is required
+clave_vacia,standard_user,,error,Epic sadface: Password is required
