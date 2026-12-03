@@ -1,6 +1,6 @@
 # Proyecto Final: Framework de Automatización de Pruebas
 
-![CI Proyecto Final](https://github.com/pedrorojas08/proyecto-final-automation-testing-pedro-rojas/actions/workflows/ci.yml/badge.svg)
+![CI Proyecto Final](https://github.com/pedrorojas08/proyecto-final-automation-testing-pedro/actions/workflows/ci.yml/badge.svg)
 
 ## Propósito del proyecto
 
@@ -100,8 +100,8 @@ Todas las respuestas pasan por `validar_respuesta()`, que revisa código de esta
 Hace falta Python y Google Chrome. Selenium descarga solo el driver de Chrome.
 
 ```bash
-git clone https://github.com/pedrorojas08/proyecto-final-automation-testing-pedro-rojas.git
-cd proyecto-final-automation-testing-pedro-rojas
+git clone https://github.com/pedrorojas08/proyecto-final-automation-testing-pedro.git
+cd proyecto-final-automation-testing-pedro
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
