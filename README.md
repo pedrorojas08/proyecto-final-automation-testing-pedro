@@ -142,7 +142,7 @@ El workflow `.github/workflows/ci.yml` corre todas las pruebas en cada `push` y 
 ## Ramas
 
 Cada parte se hizo en una rama y después se unió a `main`:
-`feature/datos-y-escenarios-negativos`, `feature/pruebas-api`, `feature/reportes-y-logging`, `feature/github-actions`, `docs/readme-final` y `refactor/estilo-del-curso`.
+`feature/datos-y-escenarios-negativos`, `feature/pruebas-api`, `feature/reportes-y-logging`, `feature/github-actions`, `docs/readme-final`, `refactor/estilo-del-curso` y `fix/espera-boton-checkout`.
 
 ## Autor
 
