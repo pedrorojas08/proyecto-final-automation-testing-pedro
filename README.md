@@ -4,7 +4,7 @@
 
 ## Propósito del proyecto
 
-Trabajo Final Integrador del curso de Automation Testing de Talento Tech. Es un framework de pruebas automatizadas en Python que parte de mi pre-entrega (login, catálogo, carrito y checkout en SauceDemo) y le suma lo que vimos en las clases 10 a 15:
+Trabajo Final Integrador del curso de Automation Testing de Talento Tech. Es un framework de pruebas automatizadas en Python que parte de mi pre-entrega (login, catálogo, carrito y checkout en SauceDemo) 
 
 - **Pruebas de UI** con Selenium WebDriver sobre [saucedemo.com](https://www.saucedemo.com), usando **Page Object Model**.
 - **Pruebas de API** con Requests sobre [JSONPlaceholder](https://jsonplaceholder.typicode.com).
