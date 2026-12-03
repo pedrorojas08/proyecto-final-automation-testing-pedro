@@ -21,9 +21,8 @@ def crear_driver():
     )
     if config.HEADLESS:
         opciones.add_argument("--headless=new")
-        # Necesarios para que Chrome arranque dentro de los contenedores Linux de GitHub Actions
+        # Necesarios para que Chrome funcione en GitHub Actions
         opciones.add_argument("--no-sandbox")
         opciones.add_argument("--disable-dev-shm-usage")
 
-    # Sin espera implícita: los Page Objects usan esperas explícitas (ver BasePage)
     return webdriver.Chrome(options=opciones)

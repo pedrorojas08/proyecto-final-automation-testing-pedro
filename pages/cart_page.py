@@ -1,55 +1,51 @@
-"""Page Object del carrito de compras."""
+"""Página del carrito de compras."""
 
 import logging
 
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 
-from pages.base_page import BasePage
-from pages.checkout_page import CheckoutPage
+from utils import config
 
 logger = logging.getLogger(__name__)
 
 
-class CartPage(BasePage):
+class CartPage:
     _CART_ITEMS = (By.CLASS_NAME, "cart_item")
     _ITEM_NAMES = (By.CLASS_NAME, "inventory_item_name")
     _ITEM_PRICES = (By.CLASS_NAME, "inventory_item_price")
     _CHECKOUT_BUTTON = (By.ID, "checkout")
-    _CONTINUE_SHOPPING_BUTTON = (By.ID, "continue-shopping")
 
     def __init__(self, driver):
-        super().__init__(driver)
+        self.driver = driver
+        self.wait = WebDriverWait(driver, config.ESPERA_EXPLICITA)
         # Verifica que estamos en la página del carrito
-        self.esperar_url("/cart.html")
-
-    @staticmethod
-    def _boton_quitar(nombre):
-        """Localizador del botón Remove del producto con ese nombre."""
-        return (
-            By.XPATH,
-            f"//div[@class='cart_item'][.//div[normalize-space()='{nombre}']]//button",
-        )
+        self.wait.until(EC.url_contains("/cart.html"))
 
     def obtener_nombres_productos(self):
         """Devuelve los nombres de los productos del carrito."""
-        return self.obtener_textos(self._ITEM_NAMES)
+        return [elemento.text for elemento in self.driver.find_elements(*self._ITEM_NAMES)]
 
     def obtener_precios_productos(self):
-        """Devuelve los precios (texto, con '$') de los productos del carrito."""
-        return self.obtener_textos(self._ITEM_PRICES)
+        """Devuelve los precios (con $) de los productos del carrito."""
+        return [elemento.text for elemento in self.driver.find_elements(*self._ITEM_PRICES)]
 
     def contar_productos(self):
         """Devuelve la cantidad de productos en el carrito."""
         return len(self.driver.find_elements(*self._CART_ITEMS))
 
     def quitar_producto(self, nombre):
-        """Quita del carrito el producto indicado y espera a que desaparezca."""
-        self.hacer_clic(self._boton_quitar(nombre))
-        self.wait.until(lambda driver: nombre not in self.obtener_nombres_productos())
-        logger.info("Producto quitado del carrito: %s", nombre)
-        return self
+        """Quita del carrito el producto indicado."""
+        for item in self.driver.find_elements(*self._CART_ITEMS):
+            if item.find_element(*self._ITEM_NAMES).text == nombre:
+                item.find_element(By.TAG_NAME, "button").click()
+                logger.info("Producto quitado del carrito: %s", nombre)
+                return self
+        raise ValueError(f"El producto {nombre} no está en el carrito")
 
-    def iniciar_checkout(self):
-        """Hace clic en Checkout y devuelve la página del formulario de compra."""
-        self.hacer_clic(self._CHECKOUT_BUTTON)
+    def proceder_checkout(self):
+        """Hace clic en Checkout y devuelve la página del formulario."""
+        self.driver.find_element(*self._CHECKOUT_BUTTON).click()
+        from pages.checkout_page import CheckoutPage
         return CheckoutPage(self.driver)
