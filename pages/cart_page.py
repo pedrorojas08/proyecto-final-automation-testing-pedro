@@ -22,6 +22,8 @@ class CartPage:
         self.wait = WebDriverWait(driver, config.ESPERA_EXPLICITA)
         # Verifica que estamos en la página del carrito
         self.wait.until(EC.url_contains("/cart.html"))
+        # La URL cambia antes de que la página termine de dibujarse: espero el botón Checkout
+        self.wait.until(EC.visibility_of_element_located(self._CHECKOUT_BUTTON))
 
     def obtener_nombres_productos(self):
         """Devuelve los nombres de los productos del carrito."""
@@ -46,6 +48,6 @@ class CartPage:
 
     def proceder_checkout(self):
         """Hace clic en Checkout y devuelve la página del formulario."""
-        self.driver.find_element(*self._CHECKOUT_BUTTON).click()
+        self.wait.until(EC.element_to_be_clickable(self._CHECKOUT_BUTTON)).click()
         from pages.checkout_page import CheckoutPage
         return CheckoutPage(self.driver)
