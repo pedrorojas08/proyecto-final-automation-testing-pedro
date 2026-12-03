@@ -1,0 +1,44 @@
+# Ejecuta todas las pruebas en cada push y pull request, y guarda el reporte,
+# el log y las capturas como artefactos descargables de la ejecución.
+name: Pruebas automatizadas
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:   # permite ejecutarlo a mano desde la pestaña Actions
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # Google Chrome ya viene instalado en ubuntu-latest y Selenium Manager
+      # descarga el ChromeDriver que corresponde, así que no hace falta instalarlos.
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar pruebas de UI y de API
+        env:
+          HEADLESS: "1"   # Chrome sin ventana: el servidor no tiene pantalla
+        run: pytest -v
+
+      - name: Guardar reporte, log y capturas
+        if: always()      # también (y sobre todo) cuando alguna prueba falla
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-pruebas
+          path: |
+            reports/
+            screenshots/
+          retention-days: 30
