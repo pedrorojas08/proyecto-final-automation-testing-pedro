@@ -4,3 +4,9 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .vscode/
+
+# Archivos generados en cada ejecución (en GitHub Actions quedan como artefactos)
+reports/*
+!reports/.gitkeep
+screenshots/*
+!screenshots/.gitkeep
