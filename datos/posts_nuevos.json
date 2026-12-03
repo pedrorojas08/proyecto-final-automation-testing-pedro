@@ -1,0 +1,14 @@
+[
+  {
+    "caso": "post_simple",
+    "datos": {"title": "Mi primer post automatizado", "body": "Creado desde Pytest con Requests", "userId": 1}
+  },
+  {
+    "caso": "post_con_acentos",
+    "datos": {"title": "Automatización de pruebas", "body": "Texto con acentos, eñes y signos: ¿funciona?", "userId": 5}
+  },
+  {
+    "caso": "post_otro_usuario",
+    "datos": {"title": "Reporte de QA", "body": "Pruebas de API con JSONPlaceholder", "userId": 10}
+  }
+]

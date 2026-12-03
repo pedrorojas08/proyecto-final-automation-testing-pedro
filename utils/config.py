@@ -10,6 +10,10 @@ BASE_URL = "https://www.saucedemo.com/"
 USUARIO_VALIDO = "standard_user"
 CLAVE_VALIDA = "secret_sauce"
 
+# API bajo prueba y tiempo máximo de espera de cada petición, en segundos
+API_BASE_URL = "https://jsonplaceholder.typicode.com"
+API_TIMEOUT = 15
+
 # Tiempo máximo de las esperas explícitas, en segundos.
 # No se usa espera implícita: mezclar ambas hace que los tiempos sean impredecibles.
 ESPERA_EXPLICITA = 10
