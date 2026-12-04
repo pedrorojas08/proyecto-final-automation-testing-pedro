@@ -15,9 +15,9 @@ En total son **41 casos de prueba**: 21 de UI y 20 de API.
 
 ## Tecnologías utilizadas
 
-- Python 3
+- Python 
 - Pytest (fixtures, marcadores y parametrización)
-- Selenium WebDriver 4 con Chrome
+- Selenium WebDriver con Chrome
 - Requests
 - pytest-html
 - Faker
